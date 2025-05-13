@@ -8,14 +8,12 @@
 | Chair        | Alessandro Neri                                                                  |
 | Minute Taker | Matei Pânzariu                                                                   |
 | Attendees:   | Alessandro Neri, Alexandru Lolea, Iulian Onea, Matei Pânzariu, Mihai Frânculescu, Yigit Çolakoğlu|
-(Minuțelele)
 ## Opening (_5 min_)
 
 - Opening by chair
 - Check-in: How is everyone doing? (_1 min_)
 - Approval of the agenda - Does anyone have any additions? (_2 min_)
 - Announcement by the TA? (_2 min_)
-Gooood
 
 ## Points of action (_40 min_)
 
@@ -27,7 +25,7 @@ Gooood
          -We're doing it tomorrow
         - Presentation for Midterm
          -Everyone (- (minus) the client) agrees with the 27th of May
-         -TODO: educate (thank you OS for this formulation) ourselves about what we need to present during the meeting
+         -TODO: educate ourselves about what we need to present during the meeting
          -to be discussed next time: what we need to prepare for the midterm meeting
 
          What is expected of us from the midterm (roughly, more details will come next session) 
@@ -41,7 +39,7 @@ Gooood
         - Architecture (_5 min_)
          -we came up with the architecture
          -TODO: define really well what each component (peers, channels etc.) is and what they do
-         -nice to mention what each type of user can and can't do depending on computantional power
+         -nice to mention what each type of user can and can't do depending on computational power
         - Demo (_5 min_)
          -we presented the demo
 
