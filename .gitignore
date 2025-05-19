@@ -1,0 +1,5 @@
+# Ignoring all other folders 
+network/
+chaincode/
+frontend/
+backend/
