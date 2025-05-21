@@ -2,12 +2,12 @@
 
 | Key          | Value                                                                                             |
 | ------------ |---------------------------------------------------------------------------------------------------|
-| Date:        | 19.05.2025                                                                                        |
-| Time:        | 15:45                                                                                             |
+| Date:        | 22.05.2025                                                                                        |
+| Time:        |                                                                                                   |
 | Location:    |                                                                                                   |
 | Chair        | Iulian Onea                                                                                       |
 | Minute Taker | Alessandro Neri                                                                                   |
-| Attendees:   | Alessandro Neri, Iulian Onea, Mihai Frânculescu, Yigit Çolakoğlu |
+| Attendees:   | Alessandro Neri, Alexandru Lolea, Iulian Onea, Matei Pânzariu, Mihai Frânculescu, Yigit Çolakoğlu |
 
 ## Opening (_5 min_)
 
@@ -20,7 +20,6 @@
 
 - Talking Points: 
     - University work (_10 min_)
-        - Assignment 7 - Designing your product
         - Presentation for Midterm
 
     - What did we do until now (_10 min_)
