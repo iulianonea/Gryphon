@@ -3,8 +3,8 @@
 | Key          | Value                                                                                             |
 | ------------ |---------------------------------------------------------------------------------------------------|
 | Date:        | 22.05.2025                                                                                        |
-| Time:        |                                                                                                   |
-| Location:    |                                                                                                   |
+| Time:        | 13:30                                                                                              |
+| Location:    | Room Babbage, building 28                                                                         |
 | Chair        | Iulian Onea                                                                                       |
 | Minute Taker | Alessandro Neri                                                                                   |
 | Attendees:   | Alessandro Neri, Alexandru Lolea, Iulian Onea, Matei Pânzariu, Mihai Frânculescu, Yigit Çolakoğlu |
