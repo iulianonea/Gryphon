@@ -4,7 +4,7 @@
 | ------------ |----------------------------------------------------------------------------------|
 | Date:        | 30.05.2025                                                                       |
 | Time:        | 14:00                                                                           |
-| Location:    | Online (https://meet.google.com/gii-jznz-oyg)                                             |
+| Location:    | Online (https://meet.google.com/cvg-synm-hmg)                                             |
 | Chair        | Alessandro Neri                                                                  |
 | Minute Taker | Alexandru Lolea                                                                  |
 | Attendees:   | Alessandro Neri, Alexandru Lolea, Iulian Onea, Matei Pânzariu, Mihai Frânculescu |
