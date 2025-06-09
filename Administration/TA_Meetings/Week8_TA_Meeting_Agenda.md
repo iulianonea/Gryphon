@@ -6,7 +6,7 @@
 | Time:        | 15:45                                                                                             |
 | Location:    | Online                                                                       |
 | Chair        | Matei Pânzariu                                                                                   |
-| Minute Taker | Iulian Onea                                                                                       |
+| Minute Taker | Alexandru Lolea                                                                                      |
 | Attendees:   | Alessandro Neri, Alexandru Lolea, Iulian Onea, Matei Pânzariu, Mihai Frânculescu, Yigit Çolakoğlu |
 
 ## Opening (_3 min_)
