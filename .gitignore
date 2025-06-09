@@ -1,5 +1,7 @@
 # Ignoring all other folders 
-network/
+backend/
 chaincode/
 frontend/
-backend/
+network/
+node_modules/
+registry_routes/
