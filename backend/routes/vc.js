@@ -224,7 +224,7 @@ router.post("/verifyTrustchain", async (req, res) => {
     let currentVC = VC;
     let currentDID = currentVC.credentialSubject.id; // we get the DID of the user
     let userDID = currentVC.credentialSubject.id; // this is for a more clear description
-
+    console.log(currentDID);
     while (!isRoot(currentDID)) {
       if (!currentVC.type.includes("VerifiableCredential")) {
         const warningMessage = `The VC owned by ${currentDID} does not have the correct type(VerifiableCredential)`;
@@ -247,7 +247,7 @@ router.post("/verifyTrustchain", async (req, res) => {
       }
 
       // get issuer DID Document
-      const issuerDoc = getDIDDoc(getContract(DIDchannelName, DIDchaincodeName), issuerDID);
+      const issuerDoc = await getDIDDoc(getContract(DIDchannelName, DIDchaincodeName), issuerDID);
       if (!issuerDoc) {
         logger.warn({
           action: "POST /vc/verifyTrustchain",
@@ -271,11 +271,11 @@ router.post("/verifyTrustchain", async (req, res) => {
       }
 
       // run the validate method
-      const validity = await validateVC(currentVC, publicKey);
+      const validity = validateVC(currentVC, publicKey);
 
       //console.log(currentVC);
       if (!validity) {
-        if (currentDID == userDID) {
+        if (currentDID === userDID) {
           const invalidMessage = `The VC is invalid, as it was not signed by the issuer. ${currentDID}`;
           logger.info({
             action: "POST /vc/verifyTrustchain",
@@ -297,7 +297,7 @@ router.post("/verifyTrustchain", async (req, res) => {
         // the map from the ledger and with that information it should choose the correct VC from
         // the public repository
 
-        const issuerDoc = getDIDDoc(getContract(DIDchannelName, DIDchaincodeName), issuerDID);
+        const issuerDoc = await getDIDDoc(getContract(DIDchannelName, DIDchaincodeName), issuerDID);
         const serviceArray = issuerDoc.service || [];
         const repoEndpoint = serviceArray.find((serv) => serv.id.endsWith("#vcs"));
         if (!repoEndpoint) {
@@ -313,8 +313,8 @@ router.post("/verifyTrustchain", async (req, res) => {
         const registry = await fetchRegistry(endpoint, correlationId);
 
         let temp = "";
-        if (currentVC.type.length == 2) {
-          if (currentVC.type[0] == "VerifiableCredential") temp = currentVC.type[1];
+        if (currentVC.type.length === 2) {
+          if (currentVC.type[0] === "VerifiableCredential") temp = currentVC.type[1];
           else temp = currentVC.type[0];
         } else {
           const errorMessage = "A VC requires 2 types to be valid";
@@ -330,7 +330,7 @@ router.post("/verifyTrustchain", async (req, res) => {
           getContract(VCchannelName, VCchaincodeName),
           vcType
         );
-
+        console.log(currentDID);
         const issuerVCs = registry.get(issuerDID) || []; // this gets all the VCs that the issuer DID holds
 
         const correctVC = issuerVCs.find((vc) => vc.type.some((t) => t === requiredPermission)); // if there is a VC with the correct permission it will be fond

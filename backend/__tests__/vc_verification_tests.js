@@ -127,8 +127,8 @@ const marDoc = docBuilderMaroi.build();
 describe("POST /vc/verifyTrustchain", () => {
   afterEach(() => {
     const fs = require("fs");
-    fs.writeFileSync("../registries/MOE.json", JSON.stringify({}));
-    fs.writeFileSync("../registries/university.json", JSON.stringify({}));
+    //fs.writeFileSync("../registries/MOE.json", JSON.stringify({}));
+    //fs.writeFileSync("../registries/university.json", JSON.stringify({}));
   });
 
   it("should return 200 and a valid message", async () => {

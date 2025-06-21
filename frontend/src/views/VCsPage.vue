@@ -106,11 +106,17 @@
                             required
                           />
 
-                          <v-select
+<!--                          <v-select-->
+<!--                            label="VC Type"-->
+<!--                            v-model="issueVCFormData.type"-->
+<!--                            :items="getIssuableVCTypes(wallet, this.issueVCFormData.issuer)"-->
+<!--                            :rules="[(type) => !!type || 'Type is required']"-->
+<!--                            required-->
+<!--                          />-->
+
+                          <v-text-field
                             label="VC Type"
                             v-model="issueVCFormData.type"
-                            :items="getIssuableVCTypes(wallet, this.issueVCFormData.issuer)"
-                            :rules="[(type) => !!type || 'Type is required']"
                             required
                           />
 
