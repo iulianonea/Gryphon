@@ -1,24 +1,21 @@
 {
-  "did:hlf:root": [
+  "did:hlf:AQpF7HG5KusggrRWRfm1XQ": [
     {
       "@context": "https://www.w3.org/2018/credentials/v1",
       "type": [
         "VerifiableCredential",
-        "Authorization"
+        "C"
       ],
-      "issuer": "did:hlf:root",
-      "issuanceDate": "date",
+      "issuer": "did:hlf:AQpF7HG5KusggrRWRfm1XQ",
       "credentialSubject": {
-        "id": "did:hlf:root",
-        "degree": "I HOLD ALL THE POWER",
-        "graduationYear": 2024
+        "id": "did:hlf:AQpF7HG5KusggrRWRfm1XQ",
+        "canIssue": "B"
       },
       "proof": {
         "type": "EcdsaSecp256r1VerificationKey2019",
-        "created": "date1",
         "proofPurpose": "assertionMethod",
-        "verificationMethod": "someURL",
-        "signatureValue": "MEUCIFkzaMe2NV5RPhLHYW9V7kMPsnuQeCiwjzlGXcjJVga8AiEA4R7hNVodWkfQ+/OBi+G/I2DGnQSpR+gff9khSzow5Rg="
+        "verificationMethod": "did:hlf:AQpF7HG5KusggrRWRfm1XQ#keys-1",
+        "signatureValue": "sTepfGAKkq5+EV9K7q5AT9nqFeWaDMqk+36zudUv5hKbgF0RHm/3BSSxMdfIssdabqoXguOhyStW7NbtNeHOVA=="
       }
     }
   ]
