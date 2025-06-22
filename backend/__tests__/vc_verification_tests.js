@@ -127,8 +127,8 @@ const marDoc = docBuilderMaroi.build();
 describe("POST /vc/verifyTrustchain", () => {
   afterEach(() => {
     const fs = require("fs");
-    //fs.writeFileSync("../registries/MOE.json", JSON.stringify({}));
-    //fs.writeFileSync("../registries/university.json", JSON.stringify({}));
+    fs.writeFileSync("registries/MOE.json", JSON.stringify({}));
+    fs.writeFileSync("registries/university.json", JSON.stringify({}));
   });
 
   it("should return 200 and a valid message", async () => {
@@ -139,7 +139,7 @@ describe("POST /vc/verifyTrustchain", () => {
       return "unknown";
     });
 
-    // console.log(loadRegistryAsMap("../registries/university.json"));
+    // console.log(loadRegistryAsMap("registries/university.json"));
 
     getMapValue.mockImplementation((_, value) => {
       if (value === "BachelorDegree") return "DiplomaIssuing";
@@ -224,18 +224,18 @@ describe("POST /vc/verifyTrustchain", () => {
     const rootsVC = rootsVCBuilder.build();
 
     /**---------Add the university VC to its public registry--------- */
-    let regUni = loadRegistryAsMap("../registries/university.json");
+    let regUni = loadRegistryAsMap("registries/university.json");
     addVC(regUni, unisVC);
-    saveRegistryFromMap(regUni, "../registries/university.json");
+    saveRegistryFromMap(regUni, "registries/university.json");
 
     /**---------Add the root VC to its public registry--------- */
-    let regRoot = loadRegistryAsMap("../registries/MOE.json");
+    let regRoot = loadRegistryAsMap("registries/MOE.json");
     addVC(regRoot, rootsVC);
-    saveRegistryFromMap(regRoot, "../registries/MOE.json");
+    saveRegistryFromMap(regRoot, "registries/MOE.json");
 
     fetchRegistry.mockImplementation((url) => {
-      if (url == uniURL) return loadRegistryAsMap("../registries/university.json");
-      if (url == rootURL) return loadRegistryAsMap("../registries/MOE.json");
+      if (url == uniURL) return loadRegistryAsMap("registries/university.json");
+      if (url == rootURL) return loadRegistryAsMap("registries/MOE.json");
       return url;
     });
 
@@ -259,7 +259,7 @@ describe("POST /vc/verifyTrustchain", () => {
   });
 
   it("should return 400 because the type of the first VC does not include Verifiable Credential", async () => {
-    // console.log(loadRegistryAsMap("../registries/university.json"));
+    // console.log(loadRegistryAsMap("registries/university.json"));
 
     getMapValue.mockImplementation((_, value) => {
       if (value === "BachelorDegree") return "DiplomaIssuing";
@@ -305,6 +305,7 @@ describe("POST /vc/verifyTrustchain", () => {
   });
 
   it("should return 200 but invalid VC because the VC of the user is not valid", async () => {
+    
     getDIDDoc.mockImplementation((_, arg) => {
       if (arg === studentDID) return studentDoc;
       if (arg === uniDID) return uniDoc;
@@ -312,7 +313,7 @@ describe("POST /vc/verifyTrustchain", () => {
       return "unknown";
     });
 
-    // console.log(loadRegistryAsMap("../registries/university.json"));
+    // console.log(loadRegistryAsMap("registries/university.json"));
 
     getMapValue.mockImplementation((_, value) => {
       if (value === "BachelorDegree") return "DiplomaIssuing";
@@ -412,18 +413,18 @@ describe("POST /vc/verifyTrustchain", () => {
     const rootsVC = rootsVCBuilder.build();
 
     /**---------Add the university VC to its public registry--------- */
-    let regUni = loadRegistryAsMap("../registries/university.json");
+    let regUni = loadRegistryAsMap("registries/university.json");
     addVC(regUni, unisVC);
-    saveRegistryFromMap(regUni, "../registries/university.json");
+    saveRegistryFromMap(regUni, "registries/university.json");
 
     /**---------Add the root VC to its public registry--------- */
-    let regRoot = loadRegistryAsMap("../registries/MOE.json");
+    let regRoot = loadRegistryAsMap("registries/MOE.json");
     addVC(regRoot, rootsVC);
-    saveRegistryFromMap(regRoot, "../registries/MOE.json");
+    saveRegistryFromMap(regRoot, "registries/MOE.json");
 
     fetchRegistry.mockImplementation((url) => {
-      if (url == uniURL) return loadRegistryAsMap("../registries/university.json");
-      if (url == rootURL) return loadRegistryAsMap("../registries/MOE.json");
+      if (url == uniURL) return loadRegistryAsMap("registries/university.json");
+      if (url == rootURL) return loadRegistryAsMap("registries/MOE.json");
       return url;
     });
 
@@ -452,7 +453,7 @@ describe("POST /vc/verifyTrustchain", () => {
       return "unknown";
     });
 
-    // console.log(loadRegistryAsMap("../registries/university.json"));
+    // console.log(loadRegistryAsMap("registries/university.json"));
 
     getMapValue.mockImplementation((_, value) => {
       if (value === "BachelorDegree") return "DiplomaIssuing";
@@ -535,18 +536,18 @@ describe("POST /vc/verifyTrustchain", () => {
     const rootsVC = rootsVCBuilder.build();
 
     /**---------Add the university VC to its public registry--------- */
-    let regUni = loadRegistryAsMap("../registries/university.json");
+    let regUni = loadRegistryAsMap("registries/university.json");
     addVC(regUni, unisVC);
-    saveRegistryFromMap(regUni, "../registries/university.json");
+    saveRegistryFromMap(regUni, "registries/university.json");
 
     /**---------Add the root VC to its public registry--------- */
-    let regRoot = loadRegistryAsMap("../registries/MOE.json");
+    let regRoot = loadRegistryAsMap("registries/MOE.json");
     addVC(regRoot, rootsVC);
-    saveRegistryFromMap(regRoot, "../registries/MOE.json");
+    saveRegistryFromMap(regRoot, "registries/MOE.json");
 
     fetchRegistry.mockImplementation((url) => {
-      if (url == uniURL) return loadRegistryAsMap("../registries/university.json");
-      if (url == rootURL) return loadRegistryAsMap("../registries/MOE.json");
+      if (url == uniURL) return loadRegistryAsMap("registries/university.json");
+      if (url == rootURL) return loadRegistryAsMap("registries/MOE.json");
       return url;
     });
 
@@ -573,7 +574,7 @@ describe("POST /vc/verifyTrustchain", () => {
       return "unknown";
     });
 
-    // console.log(loadRegistryAsMap("../registries/university.json"));
+    // console.log(loadRegistryAsMap("registries/university.json"));
 
     getMapValue.mockImplementation((_, value) => {
       if (value === "BachelorDegree") return "DiplomaIssuing";
@@ -658,22 +659,22 @@ describe("POST /vc/verifyTrustchain", () => {
     const rootsVC = rootsVCBuilder.build();
 
     /**---------Add the university VC to its public registry--------- */
-    let regUni = loadRegistryAsMap("../registries/university.json");
+    let regUni = loadRegistryAsMap("registries/university.json");
     addVC(regUni, unisVC);
-    saveRegistryFromMap(regUni, "../registries/university.json");
+    saveRegistryFromMap(regUni, "registries/university.json");
 
     /**---------Add the root VC to its public registry--------- */
-    let regRoot = loadRegistryAsMap("../registries/MOE.json");
+    let regRoot = loadRegistryAsMap("registries/MOE.json");
     addVC(regRoot, rootsVC);
-    saveRegistryFromMap(regRoot, "../registries/MOE.json");
+    saveRegistryFromMap(regRoot, "registries/MOE.json");
 
     /**---------Add the stolen VC to Maroi's public registry--------- */
     let marReg = new Map();
     marReg.set(marDID, [unisVC]);
 
     fetchRegistry.mockImplementation((url) => {
-      if (url == uniURL) return loadRegistryAsMap("../registries/university.json");
-      if (url == rootURL) return loadRegistryAsMap("../registries/MOE.json");
+      if (url == uniURL) return loadRegistryAsMap("registries/university.json");
+      if (url == rootURL) return loadRegistryAsMap("registries/MOE.json");
       if (url == marURL) return marReg;
       return url;
     });

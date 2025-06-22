@@ -224,8 +224,9 @@ router.post("/verifyTrustchain", async (req, res) => {
     let currentVC = VC;
     let currentDID = currentVC.credentialSubject.id; // we get the DID of the user
     let userDID = currentVC.credentialSubject.id; // this is for a more clear description
-    console.log(currentDID);
+    
     while (!isRoot(currentDID)) {
+      
       if (!currentVC.type.includes("VerifiableCredential")) {
         const warningMessage = `The VC owned by ${currentDID} does not have the correct type(VerifiableCredential)`;
         logger.warn({
@@ -256,7 +257,7 @@ router.post("/verifyTrustchain", async (req, res) => {
         });
         return res.status(500).send("The DID does not exist");
       }
-
+      
       //get its public key
       // TODO: Change this access, as it does not work
       const publicKey = issuerDoc.verificationMethod[0].publicKeyPem;
@@ -271,8 +272,8 @@ router.post("/verifyTrustchain", async (req, res) => {
       }
 
       // run the validate method
-      const validity = validateVC(currentVC, publicKey);
-
+      const validity = await validateVC(currentVC, publicKey);
+      console.log(validity);
       //console.log(currentVC);
       if (!validity) {
         if (currentDID === userDID) {
@@ -299,6 +300,7 @@ router.post("/verifyTrustchain", async (req, res) => {
 
         const issuerDoc = await getDIDDoc(getContract(DIDchannelName, DIDchaincodeName), issuerDID);
         const serviceArray = issuerDoc.service || [];
+        
         const repoEndpoint = serviceArray.find((serv) => serv.id.endsWith("#vcs"));
         if (!repoEndpoint) {
           const errorMessage = "Issuer DID document does not contain a valid registry service";
@@ -311,7 +313,7 @@ router.post("/verifyTrustchain", async (req, res) => {
         }
         const endpoint = repoEndpoint.serviceEndpoint;
         const registry = await fetchRegistry(endpoint, correlationId);
-
+        
         let temp = "";
         if (currentVC.type.length === 2) {
           if (currentVC.type[0] === "VerifiableCredential") temp = currentVC.type[1];
@@ -330,7 +332,7 @@ router.post("/verifyTrustchain", async (req, res) => {
           getContract(VCchannelName, VCchaincodeName),
           vcType
         );
-        console.log(currentDID);
+        
         const issuerVCs = registry.get(issuerDID) || []; // this gets all the VCs that the issuer DID holds
 
         const correctVC = issuerVCs.find((vc) => vc.type.some((t) => t === requiredPermission)); // if there is a VC with the correct permission it will be fond

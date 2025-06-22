@@ -13,8 +13,9 @@ const logger = require("./logger");
 async function fetchRegistry(url, correlationId = "unknown") {
   try {
     const response = await axios.get(url);
+    //console.log("here");
     const registry = response.data;
-    console.log("Fetched registry:", registry);
+    //console.log("Fetched registry:", registry);
     logger.info({
       action: "fetchRegistry",
       correlationId: correlationId,

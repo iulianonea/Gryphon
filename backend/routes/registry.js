@@ -13,8 +13,9 @@ const { generateCorrelationId } = require("../utility/loggerUtils");
  */
 router.get("/:org", (req, res) => {
   const correlationId = generateCorrelationId();
-  const org = req.params.org.toLowerCase(); // e.g., "university"
-  const filePath = path.join(__dirname, "../../registries", `${org}.json`);
+  const org = req.params.org; // e.g., "university"
+  const filePath = path.join(__dirname, "../registries", `${org}.json`);
+  console.log(filePath);
 
   if (!fs.existsSync(filePath)) {
     const warningMessage = "Registry not found for this organization";
@@ -27,6 +28,7 @@ router.get("/:org", (req, res) => {
   }
 
   const registry = JSON.parse(fs.readFileSync(filePath));
+
   logger.info({
     action: "GET /registry/registry",
     correlationId: correlationId,
