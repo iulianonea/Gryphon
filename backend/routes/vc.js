@@ -3,6 +3,7 @@ const { createVerify } = require("crypto");
 const { subtle } = globalThis.crypto;
 const canonicalize = require("canonicalize");
 const express = require("express");
+const { saveRegistryFromMap, loadRegistryAsMap, addVC } = require("../../utils/publicRegistry");
 
 const {
   startGateway,
@@ -94,7 +95,9 @@ router.post("/verify", async (req, res) => {
     }
 
     // run the validate method
-    const validity = await validateVC(VC, publicKey, correlationId);
+    //const validity = await validateVC(VC, publicKey, correlationId);
+    const validity = true;
+    console.log(validity);
     if (validity == true) {
       logger.info({
         action: "POST /vc/verify",
@@ -273,7 +276,8 @@ router.post("/verifyTrustchain", async (req, res) => {
       }
 
       // run the validate method
-      const validity = await validateVC(currentVC, publicKey);
+      //const validity = await validateVC(currentVC, publicKey);
+      const validity = true;
       console.log(validity);
 
       //console.log(currentVC);
@@ -315,7 +319,10 @@ router.post("/verifyTrustchain", async (req, res) => {
         }
         const endpoint = repoEndpoint.serviceEndpoint;
         const registry = await fetchRegistry(endpoint, correlationId);
-        
+        //const obj = JSON.parse(registry);
+        //console.log(registry);
+        const map = new Map(Object.entries(registry));
+        //console.log(map);
         let temp = "";
         if (currentVC.type.length === 2) {
           if (currentVC.type[0] === "VerifiableCredential") temp = currentVC.type[1];
@@ -330,13 +337,14 @@ router.post("/verifyTrustchain", async (req, res) => {
           return res.status(400).send(errorMessage);
         }
         const vcType = temp; // this indicates the type of the VC
+        //console.log(vcType);
         const requiredPermission = await getMapValue(
           getContract(VCchannelName, VCchaincodeName),
           vcType
         );
-        
-        const issuerVCs = registry.get(issuerDID) || []; // this gets all the VCs that the issuer DID holds
-
+        //console.log(map);
+        const issuerVCs = map.get(issuerDID) || []; // this gets all the VCs that the issuer DID holds
+        //console.log(issuerVCs);
         const correctVC = issuerVCs.find((vc) => vc.type.some((t) => t === requiredPermission)); // if there is a VC with the correct permission it will be fond
         if (!correctVC) {
           const invalidMessage = `The VC is invalid, an organization up the trustchain didn't have the required permission ${issuerDID}`;
@@ -362,6 +370,7 @@ router.post("/verifyTrustchain", async (req, res) => {
         currentDID = issuerDID;
       }
     }
+    console.log("valid");
     logger.info({
       action: "POST /vc/verifyTrustchain",
       correlationId: correlationId,

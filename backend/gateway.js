@@ -130,8 +130,10 @@ async function deleteDID(contract, DID) {
 }
 
 async function getMapValue(contract, mapKey) {
+  console.log("1");
   const response = await contract.evaluateTransaction("getMapValue", mapKey);
-  return parseResponse(response);
+  //console.log(parseResponse(response));
+  return utf8Decoder.decode(response);
 }
 
 async function storeMapping(contract, mapKey, mapValue) {
